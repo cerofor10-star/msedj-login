@@ -1,0 +1,20 @@
+{
+  "modo": "GENERAR_FUNCIONAL",
+  "portal": "edj",
+  "funcionalidad": "Autenticacion del portal juridico (login, renovacion, validacion y cierre de sesion con JWT)",
+  "nombre_sugerido": "msedj-autenticacion-del-portal-juridico",
+  "nombre": "msedj-login",
+  "java": 21,
+  "spring_boot": "4.1.3",
+  "bd": "postgresql",
+  "jdbc_driver": "org.postgresql:postgresql",
+  "paquete": "mx.gob.imss.edj.login",
+  "estado": "FUNCIONAL_IMPLEMENTADO",
+  "version_skill": "1.0.3",
+  "puerta_cobertura": {
+    "propiedad_maven": "cobertura.puerta.omitir",
+    "politica": "COBERTURA_FUNCIONAL_99_LINE_BRANCH"
+  },
+  "springdoc": "3.2.0",
+  "group_id": "mx.gob.imss.edj"
+}

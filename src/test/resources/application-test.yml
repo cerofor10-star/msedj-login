@@ -1,0 +1,17 @@
+# Perfil de pruebas. La base (edj_login_pruebas), sus credenciales y el secreto JWT los fija en tiempo de
+# ejecucion la clase de soporte de integracion; aqui no hay secretos.
+edj:
+  autenticacion:
+    # Minimo admitido: solo acelera el hash ficticio en pruebas; vigencias y limites son los de application.yml.
+    pbkdf2-iteraciones: 120000
+
+spring:
+  datasource:
+    hikari:
+      minimum-idle: 1
+      maximum-pool-size: 8
+
+logging:
+  level:
+    root: WARN
+    mx.gob.imss.edj.login: INFO

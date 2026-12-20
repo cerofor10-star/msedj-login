@@ -1,0 +1,90 @@
+server:
+  port: ${PORT:8080}
+  servlet:
+    context-path: ${CONTEXT_PATH:/msedj-login}
+  forward-headers-strategy: ${EDJ_FORWARD_HEADERS:none}
+
+spring:
+  application:
+    name: msedj-login
+
+  jackson:
+    time-zone: ${TZ:America/Mexico_City}
+
+  autoconfigure:
+    exclude: org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration
+
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: ${DB_URL:jdbc:postgresql://edjbdds-juridico.h.aivencloud.com:22790/juridico?sslmode=require&currentSchema=edjbdds}
+    username: ${DB_USUARIO:avnadmin}
+    password: ${DB_PASSWORD}
+    hikari:
+      minimum-idle: ${POOL_MINIMUM_IDLE:1}
+      maximum-pool-size: ${POOL_MAX_SIZE:5}
+      connection-timeout: ${POOL_CONNECTION_TIMEOUT:10000}
+      idle-timeout: ${POOL_IDLE_TIMEOUT:300000}
+      max-lifetime: ${POOL_LIFETIME:1500000}
+      pool-name: EdjLoginPoolMs
+      connection-init-sql: SET TIME ZONE 'America/Mexico_City'
+
+  jpa:
+    show-sql: false
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        default_schema: edjbdds
+        jdbc:
+          time_zone: ${TZ:America/Mexico_City}
+
+management:
+  endpoints:
+    web:
+      base-path: /actuator
+      exposure:
+        include: health, metrics, info
+  endpoint:
+    health:
+      show-details: never
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    name: msedj-login
+    description: Autenticación del portal jurídico EDJ
+    version: '@project.version@'
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+    enabled: ${DOCS:true}
+  swagger-ui:
+    path: /swagger-ui
+    enabled: ${SWAGGER:true}
+    tags-sorter: alpha
+    operations-sorter: alpha
+  packages-to-scan: mx.gob.imss.edj.login.controller
+
+edj:
+  jwt:
+    emisor: ${JWT_EMISOR:msedj-login}
+    secreto: ${EDJ_JWT_SECRETO:uYbBaUcwatHgdNYhbWplVcH9ZbY1fIY58agzB7wBF/+16ta9GCmbk6Z6pZhUt9kf}
+    expiracion-minutos: ${JWT_EXP_MINUTOS:30}
+  refresh:
+    expiracion-minutos: ${REFRESH_EXP_MINUTOS:32}
+  sesion:
+    duracion-maxima-horas: ${SESION_MAX_HORAS:12}
+  autenticacion:
+    tipo: ${AUTENTICACION_TIPO:base-datos}
+    dominio-por-omision: ${DOMINIO_POR_OMISION:metro}
+    pbkdf2-iteraciones: ${PBKDF2_ITERACIONES:600000}
+    intentos-maximos: ${INTENTOS_MAXIMOS:5}
+    ventana-bloqueo-minutos: ${VENTANA_BLOQUEO_MINUTOS:15}
+  http:
+    max-cuerpo-bytes: ${MAX_CUERPO_BYTES:16384}
+  cors:
+    origenes-permitidos: ${EDJ_CORS_ORIGENES:http://localhost:4200,http://localhost:5173}

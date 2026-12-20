@@ -1,0 +1,6 @@
+# Perfil local: misma configuración, pero contra la base local edj_juridico.
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/edj_juridico?currentSchema=edjbdds}
+    username: ${DB_USUARIO:postgres}
+    password: ${DB_CONTRASENA:root}
